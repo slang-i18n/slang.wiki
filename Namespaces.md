@@ -1,3 +1,38 @@
+## Motivation
+
+Often, multiple maps have the same structure. You can create a common super class for that. This allows you to write cleaner code.
+
+```json
+{
+  "onboarding": {
+    "whatsNew": {
+      "v2": {
+        "title": "New in 2.0",
+        "rows": [
+          "Add sync"
+        ]
+      },
+      "v3": {
+        "title": "New in 3.0",
+        "rows": [
+          "New game modes",
+          "And a lot more!"
+        ]
+      }
+    }
+  }
+}
+```
+
+The generated mixin may look like this:
+
+```dart
+mixin ChangeData {
+  String get title;
+  List<String> get rows;
+}
+```
+
 ## Configuration
 
 ### Example (most explicit version)
