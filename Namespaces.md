@@ -99,6 +99,15 @@ Example|Description
 
 ## Configuration Modes
 
+### Summary
+
+Mode|Description
+---|---
+single path|**One** node; `<interface>: <path>`; Attributes will be **detected** automatically
+`paths` only|**Multiple** nodes; Attributes will be **detected** automatically
+`attributes` only|**All** nodes satisfying `attributes` will get the **predefined** interface.
+both|**Multiple** nodes will get the **predefined** interface
+
 ### Single Path
 
 Use this, if you want to target one node.
