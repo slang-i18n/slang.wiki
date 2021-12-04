@@ -1,14 +1,149 @@
-## Motivation
-
 ## Configuration
+
+### Example (most explicit version)
+
+```yaml
+targets:
+  $default:
+    builders:
+      fast_i18n:
+        options:
+          interfaces:
+            MyInterface:
+              paths:
+                - onboarding.whatsNew.*
+              attributes:
+                - String title
+                - String content
+```
+
+### Paths
+
+You can either specify one node or all children of one parent.
+
+Example|Description
+---|---
+`onboarding.firstPage`|single node
+`onboarding.pages.*`|all children of pages (non-recursive)
+
+```json5
+{
+  "onboarding": {
+    "firstPage": {
+      "title": "hi",
+      "content": "hi"
+    },
+    pages: [
+      {
+        "title": "hi",
+        "content": "hi"
+      },
+      {
+        "title": "hi",
+        "content": "hi"
+      },
+      {
+        "title": "hi",
+        "content": "hi"
+      }
+    ]
+  }
+}
+```
+
+### Attributes
+
+Attributes can be specified in multiple ways.
+
+Example|Description
+---|---
+`String title`|simple version
+`String greet(firstName, lastName)`|with parameters
+`String? greet(firstName, lastName)`|optional
+`List<Feature> features`|list of another interface
 
 ## Configuration Modes
 
 ### Single Path
 
+Use this, if you want to target one node.
+
+```yaml
+targets:
+  $default:
+    builders:
+      fast_i18n:
+        options:
+          interfaces:
+            MyInterface: a.c.* # all children of c (non-recursive)
+```
+
 ### Multiple Paths
 
+Use this, if you want to target multiple translations.
+
+All nodes should only have the **same mandatory** parameters. Otherwise unexpected things may occur.
+
+```yaml
+targets:
+  $default:
+    builders:
+      fast_i18n:
+        options:
+          interfaces:
+            MyInterface:
+              paths:
+                - a.b # single node
+                - a.c.* # all children of c (non-recursive)
+```
+
 ### Attributes Only
+
+Use this, if your selected translations are spread across the file.
+
+```yaml
+targets:
+  $default:
+    builders:
+      fast_i18n:
+        options:
+          interfaces:
+            MyInterface:
+              attributes:
+                - String title
+                - String content
+                - List<String>? features
+```
+
+```json5
+{
+  "a": { // interface applied (all mandatory attributes specified)
+    "title": "Title A",
+    "content": "Content A"
+  },
+  "b": { // interface applied (unknown attributes are ignored)
+    "title": "Title A",
+    "content": "Content A",
+    "thirdAttribute": "Hi"
+  },
+  "c": { // ignored (content missing)
+    "title": "Title A",
+    "features": [
+      "f1",
+      "f2"
+  },
+  "d": [
+    { // interface applied
+      "title": "Title D1",
+      "content": "Content C1"
+    },
+    { // ignored (content parameter list differs)
+      "title": "Title D1",
+      "content": "Content C1 $param1"
+    }
+  ]
+}
+```
 
 ### Paths and Attributes
 
