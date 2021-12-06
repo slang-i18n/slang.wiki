@@ -59,7 +59,7 @@ You can either specify one node or all children of one parent.
 Example|Description
 ---|---
 `onboarding.firstPage`|single node
-`onboarding.pages.*`|all children of pages (non-recursive)
+`onboarding.pages.*`|all children (non-recursive)
 
 ```json5
 {
